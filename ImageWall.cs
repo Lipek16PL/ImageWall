@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using AdminToys;
 using CommandSystem;
 using LabApi.Events.Handlers;
@@ -60,7 +61,7 @@ namespace ImageWall
         public override string Name => "ImageWall";
         public override string Description => "Place images and GIFs as object-based pixels and persist their placements between rounds.";
         public override string Author => "Lipek16PL";
-        public override Version Version => new Version(4, 1, 1);
+        public override Version Version => new Version(4, 1, 2);
         public override Version RequiredApiVersion => new Version(2, 0, 0);
 
         public static ImageWallPlugin Instance;
@@ -136,6 +137,12 @@ namespace ImageWall
     public static class ImageManager
     {
         private static Config Cfg => ImageWallPlugin.Instance?.Config ?? new Config();
+        private static readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions
+        {
+            IncludeFields = true,
+            IgnoreReadOnlyProperties = true,
+            WriteIndented = true
+        };
 
         private static readonly int[] Bayer = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
 
@@ -226,7 +233,7 @@ namespace ImageWall
             if (!File.Exists(path)) return null;
             try
             {
-                var store = JsonUtility.FromJson<Store>(File.ReadAllText(path));
+                var store = JsonSerializer.Deserialize<Store>(File.ReadAllText(path), JsonOptions);
                 if (store == null || store.Entries == null)
                 {
                     Logger.Error($"[ImageWall] Invalid placements data in {path}.");
@@ -271,7 +278,11 @@ namespace ImageWall
                     throw new InvalidDataException("The placements store is empty or invalid.");
                 Directory.CreateDirectory(Path.GetDirectoryName(p));
                 tmp = p + ".tmp";
-                File.WriteAllText(tmp, JsonUtility.ToJson(s, true), new UTF8Encoding(false));
+                string json = JsonSerializer.Serialize(s, JsonOptions);
+                var verified = JsonSerializer.Deserialize<Store>(json, JsonOptions);
+                if (verified?.Entries == null || verified.Entries.Count != s.Entries.Count)
+                    throw new InvalidDataException("The saved placements did not pass the serialization check.");
+                File.WriteAllText(tmp, json, new UTF8Encoding(false));
                 if (File.Exists(p))
                 {
                     string backup = p + ".bak";

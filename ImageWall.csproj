@@ -42,6 +42,8 @@
     <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(SLRefs)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(SLRefs)\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.JSONSerializeModule"><HintPath>$(SLRefs)\UnityEngine.JSONSerializeModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Memory"><HintPath>$(SLRefs)\System.Memory.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Text.Json"><HintPath>$(SLRefs)\System.Text.Json.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 
 </Project>
