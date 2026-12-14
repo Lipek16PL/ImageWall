@@ -84,3 +84,7 @@ The plugin limits image object counts and GIF update rates to reduce network loa
 - Image is too dark or bright: try `img style <name> b=1.3 c=1.1`.
 - GIF is too slow: reduce its width or increase `max_changes_per_second` carefully.
 - Build errors: make sure the `Managed` DLLs match the server version.
+
+You can report any bugs or errors on Discord.
+https://discord.gg/jdHfyXeWGH
+
