@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ImageWall</AssemblyName>
+    <RootNamespace>ImageWall</RootNamespace>
+    <Nullable>disable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- DLL zawsze ląduje w folderze Build obok projektu (bez podfolderów Debug/Release/net48) -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <OutputPath>$(MSBuildProjectDirectory)\Build\</OutputPath>
+    <DebugType>none</DebugType>
+    <!-- DLL-e muszą pochodzić z tej samej wersji SCP:SL co serwer (dla 15.0: public-beta). Możesz podać inny folder: dotnet build -c Release -p:SLRefs="C:\sciezka" -->
+    <SLRefs Condition="'$(SLRefs)' == ''">$(MSBuildProjectDirectory)\Managed</SLRefs>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- DLL-e gry używają netstandard 2.1, więc bierzemy netstandard.dll z folderu gry -->
+    <Reference Include="netstandard" Condition="Exists('$(SLRefs)\netstandard.dll')"><HintPath>$(SLRefs)\netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(SLRefs)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LabApi"><HintPath>$(SLRefs)\LabApi.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="CommandSystem.Core"><HintPath>$(SLRefs)\CommandSystem.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Mirror"><HintPath>$(SLRefs)\Mirror.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DigitalDust" Condition="Exists('$(SLRefs)\DigitalDust.dll')"><HintPath>$(SLRefs)\DigitalDust.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Northwood.SCP" Condition="Exists('$(SLRefs)\Northwood.SCP.dll')"><HintPath>$(SLRefs)\Northwood.SCP.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Northwood.SCPSL" Condition="Exists('$(SLRefs)\Northwood.SCPSL.dll')"><HintPath>$(SLRefs)\Northwood.SCPSL.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LiteNetLib4Mirror" Condition="Exists('$(SLRefs)\LiteNetLib4Mirror.dll')"><HintPath>$(SLRefs)\LiteNetLib4Mirror.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="NorthwoodLib" Condition="Exists('$(SLRefs)\NorthwoodLib.dll')"><HintPath>$(SLRefs)\NorthwoodLib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Pooling" Condition="Exists('$(SLRefs)\Pooling.dll')"><HintPath>$(SLRefs)\Pooling.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass" Condition="Exists('$(SLRefs)\Assembly-CSharp-firstpass.dll')"><HintPath>$(SLRefs)\Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MEC" Condition="Exists('$(SLRefs)\MEC.dll')"><HintPath>$(SLRefs)\MEC.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(SLRefs)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule" Condition="Exists('$(SLRefs)\UnityEngine.AudioModule.dll')"><HintPath>$(SLRefs)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIElementsModule" Condition="Exists('$(SLRefs)\UnityEngine.UIElementsModule.dll')"><HintPath>$(SLRefs)\UnityEngine.UIElementsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule" Condition="Exists('$(SLRefs)\UnityEngine.TextRenderingModule.dll')"><HintPath>$(SLRefs)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(SLRefs)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(SLRefs)\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule"><HintPath>$(SLRefs)\UnityEngine.JSONSerializeModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>
