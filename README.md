@@ -1,8 +1,12 @@
-# ImageWall 4.1.1
+# ImageWall 4.1.2
 
 An SCP:SL 15.0 / LabAPI 2 plugin for displaying images and animated GIFs as mosaics of in-game objects. Placements are stored on disk and restored when a round starts.
 
 Author: [Lipek16PL](https://github.com/Lipek16PL)
+
+## Language
+
+The plugin commands, messages, and this README are in English. ImageWall currently has no Polish translation or `Language` setting.
 
 ## Installation
 
@@ -11,7 +15,7 @@ Author: [Lipek16PL](https://github.com/Lipek16PL)
 3. Copy the DLL to `LabAPI\plugins\global\` (or the folder for the relevant server port), then restart the server.
 4. Put PNG, JPG, or GIF files in `LabAPI\configs\...\ImageWall\images\`. New image files do not require a restart.
 
-Commands are run in the in-game Remote Admin console. LabAPI 2.0.0 or later is required. The plugin uses its own GIF decoder and has no runtime dependencies beyond LabAPI and the game.
+Commands are run in the in-game Remote Admin console. LabAPI 2.0.0 or later is required. The plugin uses its own GIF decoder and the `System.Text.Json` assembly shipped with SCP:SL 15.0; it has no additional runtime dependencies.
 
 ## Commands
 
@@ -59,7 +63,7 @@ Use `img style <name> tol=3 b=1.2` to change the appearance of an existing place
 
 ## Placement persistence
 
-Placements are saved in `placements.json` inside the plugin's `ImageWall` configuration directory. `img status` prints the exact path and saved-entry count. Each successful placement/edit is written to a temporary file and atomically replaces the previous file; the previous version is kept as `placements.json.bak`. Save failures are logged and reported instead of being presented as successful.
+Placements are saved in `placements.json` inside the plugin's `ImageWall` configuration directory. `img status` prints the exact path and saved-entry count. Each successful placement/edit is serialized and checked before it is written to a temporary file, then atomically replaces the previous file; the previous version is kept as `placements.json.bak`. Save failures are logged and reported instead of being presented as successful.
 
 SCP:SL generates a different map layout each round. The plugin therefore stores images relative to a named room when possible:
 
